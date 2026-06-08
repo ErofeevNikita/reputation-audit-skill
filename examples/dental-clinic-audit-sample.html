@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аудит репутации стоматологии — ОБРАЗЕЦ отчёта</title>
+<style>
+    :root{
+        --tan:#b8ab83;--teal:#a3d9d2;--orange:#e8633a;--graphite:#5c574f;
+        --ink:#2f2c28;--muted:#6f6a62;--line:#e4e0d8;--bg:#f7f5f0;--card:#fff;
+        --red:#c0392b;--redbg:#fbeae8;--amber:#c87f0a;--amberbg:#fdf3e2;
+        --green:#2f8f5b;--greenbg:#e9f5ee;--blue:#3f6fb0;--bluebg:#eaf0f8;
+    }
+    *{box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.62;font-size:16px;}
+    .accentbar{height:9px;display:flex;}.accentbar span{flex:1;}
+    .accentbar .c1{background:var(--tan);}.accentbar .c2{background:var(--teal);}.accentbar .c3{background:var(--orange);}.accentbar .c4{background:var(--graphite);}
+
+    .ribbon{background:var(--graphite);color:#fff;text-align:center;font-size:13px;letter-spacing:.06em;padding:8px 16px;font-weight:600;}
+    .ribbon b{color:var(--teal);}
+
+    .wrap{max-width:980px;margin:0 auto;padding:0 22px;}
+    header.hero{background:var(--card);border-bottom:1px solid var(--line);}
+    .hero-inner{padding:42px 22px 34px;max-width:980px;margin:0 auto;}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;color:var(--orange);font-weight:700;margin-bottom:14px;}
+    h1{font-size:37px;line-height:1.12;margin:0 0 14px;color:var(--graphite);font-weight:800;letter-spacing:-.5px;}
+    .subject{font-size:19px;color:var(--ink);margin:0 0 6px;font-weight:600;}
+    .meta{color:var(--muted);font-size:14px;margin-top:18px;}.meta b{color:var(--ink);}
+
+    .container{padding:8px 0 60px;}
+    section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 34px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.02);}
+    h2{font-size:25px;color:var(--graphite);margin:0 0 4px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:baseline;gap:12px;}
+    h2 .num{font-size:15px;color:#fff;background:var(--graphite);border-radius:6px;padding:3px 9px;font-weight:700;flex:none;position:relative;top:-3px;}
+    h3{font-size:18.5px;color:var(--ink);margin:24px 0 8px;font-weight:700;}
+    h4{font-size:15px;color:var(--graphite);margin:16px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+    .lead{color:var(--muted);font-size:15px;margin:2px 0 18px;border-left:3px solid var(--teal);padding-left:14px;}
+    p{margin:10px 0;}a{color:var(--blue);}
+    ul{margin:10px 0;padding-left:22px;}li{margin:6px 0;}strong{color:var(--ink);}
+
+    .grid{display:grid;gap:16px;}
+    .g3{grid-template-columns:repeat(3,1fr);}.g2{grid-template-columns:repeat(2,1fr);}.g4{grid-template-columns:repeat(4,1fr);}
+    @media(max-width:760px){.g3,.g2,.g4{grid-template-columns:1fr;}.hero-inner{padding:30px 4px;}h1{font-size:28px;}section{padding:24px 20px;}}
+
+    .stat{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fdfcf9;}
+    .stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;}
+    .stat .v{font-size:28px;font-weight:800;line-height:1.1;margin:6px 0 2px;}
+    .stat .d{font-size:13px;color:var(--muted);}
+    .v.red{color:var(--red);}.v.amber{color:var(--amber);}.v.green{color:var(--green);}.v.graphite{color:var(--graphite);}
+
+    .indexbox{display:flex;align-items:center;gap:26px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:22px 26px;background:linear-gradient(180deg,#fff,#fbf9f4);}
+    .gauge{flex:none;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--amber) 0 60%, #eee9e0 60% 100%);}
+    .gauge .inner{width:116px;height:116px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .gauge .g-num{font-size:38px;font-weight:800;color:var(--amber);line-height:1;}
+    .gauge .g-of{font-size:13px;color:var(--muted);}
+    .indexbox .idx-text{flex:1;min-width:220px;}
+
+    .callout{border-radius:10px;padding:16px 18px;margin:16px 0;border:1px solid;}
+    .callout .ct{font-weight:700;margin-bottom:4px;}
+    .c-red{background:var(--redbg);border-color:#f0c8c2;}.c-red .ct{color:var(--red);}
+    .c-amber{background:var(--amberbg);border-color:#f0dcb0;}.c-amber .ct{color:var(--amber);}
+    .c-green{background:var(--greenbg);border-color:#c2e3cf;}.c-green .ct{color:var(--green);}
+    .c-blue{background:var(--bluebg);border-color:#c6d6ec;}.c-blue .ct{color:var(--blue);}
+
+    .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.03em;vertical-align:middle;}
+    .b-red{background:var(--redbg);color:var(--red);border:1px solid #eccac4;}
+    .b-amber{background:var(--amberbg);color:var(--amber);border:1px solid #ecd6a8;}
+    .b-green{background:var(--greenbg);color:var(--green);border:1px solid #b9ddc8;}
+    .b-gray{background:#eee9e0;color:var(--graphite);border:1px solid #ddd6c9;}
+
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+    th{background:#f6f3ec;color:var(--graphite);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;}
+    tr:last-child td{border-bottom:none;}td.center,th.center{text-align:center;}
+    .stars{color:var(--amber);font-weight:700;white-space:nowrap;}
+
+    .score-row{display:grid;grid-template-columns:250px 1fr 54px;gap:14px;align-items:center;margin:11px 0;}
+    @media(max-width:600px){.score-row{grid-template-columns:1fr;gap:4px;}}
+    .score-label{font-weight:600;font-size:14.5px;}
+    .bar{height:12px;background:#eee9e0;border-radius:8px;overflow:hidden;}
+    .bar > span{display:block;height:100%;border-radius:8px;}
+    .score-val{font-weight:800;text-align:right;font-size:15px;}
+    .fill-red{background:linear-gradient(90deg,#d65a47,#c0392b);}
+    .fill-amber{background:linear-gradient(90deg,#e0a23c,#c87f0a);}
+    .fill-green{background:linear-gradient(90deg,#54b07e,#2f8f5b);}
+
+    .formula{background:var(--ink);color:#f4efe6;border-radius:10px;padding:20px 22px;font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:17px;text-align:center;letter-spacing:.3px;margin:18px 0;}
+    .formula b{color:var(--teal);}
+
+    .deliver{list-style:none;padding:0;margin:14px 0;}
+    .deliver li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fdfcf9;display:flex;gap:14px;align-items:flex-start;}
+    .deliver .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;}
+    .deliver .t{font-weight:700;color:var(--ink);}
+    .deliver .d{font-size:13.5px;color:var(--muted);margin-top:2px;}
+
+    .tmpl{background:#f6f3ec;border-left:4px solid var(--teal);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:14px;}
+    .tmpl .tl{font-weight:700;color:var(--graphite);margin-bottom:4px;}
+
+    .cta{background:linear-gradient(135deg,#5c574f,#3a3631);color:#f4efe6;border:none;text-align:center;padding:36px 30px;}
+    .cta h2{color:#fff;justify-content:center;}
+    .cta p{color:#e6e0d5;max-width:600px;margin:10px auto;}
+    .cta .btn{display:inline-block;margin-top:14px;background:var(--orange);color:#fff;font-weight:800;padding:14px 30px;border-radius:30px;text-decoration:none;font-size:16px;}
+
+    .disclaimer{font-size:13px;color:var(--muted);background:#f3f0e8;border:1px dashed #d6cfc0;border-radius:8px;padding:14px 16px;margin:18px 0;}
+    footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 22px 50px;}
+
+    @media print{body{background:#fff;font-size:12px;}section{box-shadow:none;break-inside:avoid;}a{color:var(--ink);}}
+</style>
+</head>
+<body>
+<div class="accentbar"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>
+<div class="ribbon">📋 <b>ОБРАЗЕЦ ОТЧЁТА</b> — обезличенный пример. Так выглядит аудит репутации, который мы проводим для вашей клиники. Все цифры здесь — иллюстративные.</div>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">Аудит репутации клиники в сети</div>
+        <h1>Стоматология «N»</h1>
+        <p class="subject">Сеть из 3 филиалов · премиум/бизнес‑сегмент · региональный центр</p>
+        <p style="color:var(--muted);margin:2px 0 0;max-width:700px;">Пример того, как мы оцениваем репутацию стоматологии: карты и мед‑агрегаторы, рейтинги, отзывы, поисковая выдача и расчёт недополученной выручки.</p>
+        <div class="meta"><b>Тип:</b> демонстрационный аудит · <b>Методология:</b> комплексный репутационный анализ компании (мед‑специфика)</div>
+    </div>
+</header>
+
+<div class="wrap container">
+
+    <!-- RESUME -->
+    <section id="resume">
+        <h2><span class="num">00</span>Резюме и индекс репутации</h2>
+        <p class="lead">Что показывает аудит за 30 секунд — затем детализация.</p>
+        <p>
+            Клиника «N» — <strong>крепкий середняк с деньгами на столе</strong>. На «своих» площадках (2ГИС, Zoon) рейтинг высокий, но
+            аудит вскрывает три типичные для стоматологий зоны утечки пациентов: <strong>пробелы в мед‑агрегаторах</strong> (ПроДокторов
+            заполнен частично, НаПоправку и СберЗдоровье — пусто), <strong>разнобой рейтингов между филиалами</strong> и
+            <strong>неотработанный негатив</strong> (часть отзывов без ответа клиники). Именно там, где пациент принимает решение записаться,
+            клиника видна хуже всего.
+        </p>
+
+        <div class="indexbox" style="margin-top:8px;">
+            <div class="gauge"><div class="inner"><div class="g-num">60</div><div class="g-of">из 100</div></div></div>
+            <div class="idx-text">
+                <h4 style="margin-top:0;">Индекс репутации: <span style="color:var(--amber)">60 / 100 — хорошо, но не дотягивает</span></h4>
+                <p style="margin:4px 0;">Хорошая база есть, но клиника <strong>недоиспользует именно те каналы, где записываются пациенты</strong>.
+                Это значит: рост достижим быстро — не «спасать репутацию», а закрыть очевидные пробелы.</p>
+            </div>
+        </div>
+
+        <div class="grid g4" style="margin-top:20px;">
+            <div class="stat"><div class="k">Мед‑агрегаторы</div><div class="v red">2 из 4</div><div class="d">НаПоправку, СберЗдоровье — пусто</div></div>
+            <div class="stat"><div class="k">Разброс рейтинга</div><div class="v amber">4.5–4.9★</div><div class="d">филиалы выглядят неровно</div></div>
+            <div class="stat"><div class="k">Негатив без ответа</div><div class="v red">≈ 30%</div><div class="d">молчание клиники = «согласны»</div></div>
+            <div class="stat"><div class="k">Потери / год</div><div class="v red">~3,6 млн ₽</div><div class="d">иллюстративный расчёт ниже</div></div>
+        </div>
+    </section>
+
+    <!-- 1 DATA: presence -->
+    <section id="presence">
+        <h2><span class="num">01</span>Карта присутствия: где клинику находят и проверяют</h2>
+        <p class="lead">Мы проверяем все площадки, где пациент ищет стоматологию и читает отзывы перед записью.</p>
+        <table>
+            <thead><tr><th>Площадка</th><th>Роль для пациента</th><th>Статус</th><th class="center">Рейтинг / отзывы</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ПроДокторов</strong></td><td>Главный мед‑агрегатор РФ, выбор врача</td><td><span class="badge b-amber">Частично</span></td><td class="center"><span class="stars">★ 4.6</span> · мало отзывов, не все врачи</td></tr>
+                <tr><td><strong>НаПоправку</strong></td><td>Запись и отзывы</td><td><span class="badge b-red">Не подключено</span></td><td class="center">—</td></tr>
+                <tr><td><strong>СберЗдоровье (DocDoc)</strong></td><td>Запись через экосистему Сбера</td><td><span class="badge b-red">Не подключено</span></td><td class="center">—</td></tr>
+                <tr><td>2ГИС</td><td>Поиск рядом, маршрут</td><td><span class="badge b-green">Активно</span></td><td class="center"><span class="stars">★ 4.8</span> · 277 отзывов</td></tr>
+                <tr><td>Яндекс.Карты / Здоровье</td><td>Поиск + отзывы</td><td><span class="badge b-green">Активно</span></td><td class="center"><span class="stars">★ 4.7</span></td></tr>
+                <tr><td>Zoon</td><td>Витрина отзывов</td><td><span class="badge b-green">Активно</span></td><td class="center"><span class="stars">★ 4.9</span> · 112 отзывов</td></tr>
+                <tr><td>Google Карты</td><td>Поиск, в т.ч. с мобильных</td><td><span class="badge b-amber">Слабая карточка</span></td><td class="center">мало отзывов</td></tr>
+                <tr><td>Сайт клиники</td><td>Финальное решение</td><td><span class="badge b-amber">Без витрины отзывов</span></td><td class="center">отзывы не агрегированы</td></tr>
+            </tbody>
+        </table>
+        <div class="callout c-red"><div class="ct">🚩 Главная находка</div>Клиника сильна там, где пациент <em>ищет</em> (карты), и слаба там, где он <em>записывается</em> (мед‑агрегаторы ПроДокторов/НаПоправку/СберЗдоровье). Это прямая утечка тёплых пациентов к конкурентам с заполненными профилями.</div>
+    </section>
+
+    <!-- 2 ratings vs benchmark -->
+    <section id="bench">
+        <h2><span class="num">02</span>Рейтинги против отраслевого бенчмарка</h2>
+        <p class="lead">Мы сравниваем клинику не «вообще», а с нормой по частным клиникам РФ.</p>
+        <div class="grid g3">
+            <div class="stat"><div class="k">Норма частных клиник</div><div class="v graphite">4.78★</div><div class="d">средний рейтинг по РФ</div></div>
+            <div class="stat"><div class="k">Порог доверия</div><div class="v green">≥ 4.5★</div><div class="d">пациент выбирает без сомнений</div></div>
+            <div class="stat"><div class="k">Гос. клиники</div><div class="v amber">3.8★</div><div class="d">для контекста</div></div>
+        </div>
+        <div class="callout c-amber"><div class="ct">⏱️ Регулярность важнее объёма</div>2–3 свежих отзыва в месяц работают лучше, чем 50 разом и потом тишина. Постоянный поток = сигнал «клиника живая и востребованная». У «N» поток <strong>неровный</strong>: всплески активности сменяются молчанием — алгоритмы агрегаторов это занижают.</div>
+        <p class="src" style="font-size:12.5px;color:var(--muted);">Бенчмарки — усреднённые отраслевые данные по российским клиникам (ПроДокторов и др.).</p>
+    </section>
+
+    <!-- 3 subscores -->
+    <section id="subscores">
+        <h2><span class="num">03</span>Из чего сложился индекс 60/100</h2>
+        <p class="lead">6 направлений, которые мы оцениваем в аудите. Оценка 0–10.</p>
+        <div class="score-row"><div class="score-label">Гео‑карты (2ГИС/Яндекс/Google)</div><div class="bar"><span class="fill-amber" style="width:70%"></span></div><div class="score-val" style="color:var(--amber)">7.0</div></div>
+        <div class="score-row"><div class="score-label">Мед‑агрегаторы (ПроДокторов и др.)</div><div class="bar"><span class="fill-red" style="width:40%"></span></div><div class="score-val" style="color:var(--red)">4.0</div></div>
+        <div class="score-row"><div class="score-label">Объём и свежесть отзывов</div><div class="bar"><span class="fill-amber" style="width:65%"></span></div><div class="score-val" style="color:var(--amber)">6.5</div></div>
+        <div class="score-row"><div class="score-label">Работа с отзывами (ответы/скорость)</div><div class="bar"><span class="fill-red" style="width:50%"></span></div><div class="score-val" style="color:var(--amber)">5.0</div></div>
+        <div class="score-row"><div class="score-label">Контроль поисковой выдачи</div><div class="bar"><span class="fill-amber" style="width:60%"></span></div><div class="score-val" style="color:var(--amber)">6.0</div></div>
+        <div class="score-row"><div class="score-label">Сайт + витрина отзывов</div><div class="bar"><span class="fill-amber" style="width:60%"></span></div><div class="score-val" style="color:var(--amber)">6.0</div></div>
+    </section>
+
+    <!-- 4 SERP -->
+    <section id="serp">
+        <h2><span class="num">04</span>Поисковая выдача и подсказки</h2>
+        <p class="lead">Что видит пациент, когда гуглит клинику по названию.</p>
+        <ul>
+            <li><strong>«[клиника] отзывы»:</strong> в топе — карты и Zoon с хорошим рейтингом. <span class="badge b-green">ОК</span></li>
+            <li><strong>Мед‑агрегаторы в выдаче:</strong> ПроДокторов виден, но с тонким профилем; НаПоправку/СберЗдоровье отсутствуют. <span class="badge b-amber">Пробел</span></li>
+            <li><strong>Единичный неотвеченный негатив</strong> по запросу «[клиника] цена/жалоба» индексируется и виден. <span class="badge b-red">Отработать</span></li>
+            <li><strong>Подсказки:</strong> нейтральные; токсичных ассоциаций нет. <span class="badge b-green">ОК</span></li>
+        </ul>
+    </section>
+
+    <!-- 5 finance -->
+    <section id="finance">
+        <h2><span class="num">05</span>Сколько это стоит клинике в деньгах</h2>
+        <p class="lead">Репутация — это не «имидж», а поток пациентов. Считаем недополученную выручку.</p>
+        <div class="formula"><b>S</b> × <b>P1</b> × <b>P2</b> × <b>LTV</b> = недополученная прибыль</div>
+        <table>
+            <thead><tr><th>Параметр</th><th>Что это</th><th class="center">Пример</th></tr></thead>
+            <tbody>
+                <tr><td><strong>S</strong></td><td>Сколько людей в месяц проверяют отзывы перед записью</td><td class="center">~250</td></tr>
+                <tr><td><strong>P1</strong></td><td>Вероятность увидеть слабое место (пустой агрегатор / неотвеченный негатив / низкий филиал)</td><td class="center">~35%</td></tr>
+                <tr><td><strong>P2</strong></td><td>Вероятность решения на основе отзывов (мед‑ниша — высокая)</td><td class="center">~70%</td></tr>
+                <tr><td><strong>LTV</strong></td><td>Ценность пациента стоматологии за всё время (лечение + повторные визиты + семья)</td><td class="center">~60 000 ₽</td></tr>
+            </tbody>
+        </table>
+        <div class="callout c-red"><div class="ct">💸 Консервативный итог</div>Даже по осторожной оценке — <strong>5–6 потерянных первичных пациентов в месяц</strong> из‑за репутационных пробелов × LTV 60 000 ₽ ≈ <strong>300 000 ₽/мес ≈ 3,6 млн ₽/год</strong> недополученной выручки. И это без затрат на рекламу — пациенты уже искали именно вас.</div>
+        <p class="src" style="font-size:12.5px;color:var(--muted);">Цифры иллюстративные; в вашем аудите подставляем ваши реальные данные (трафик, средний чек, LTV).</p>
+    </section>
+
+    <!-- 6 WHAT YOU GET -->
+    <section id="deliverables">
+        <h2><span class="num">06</span>Что вы получаете на аудите</h2>
+        <p class="lead">Конкретные результаты, которые забираете со встречи.</p>
+        <ul class="deliver">
+            <li><span class="n">1</span><div><div class="t">Карта присутствия на всех площадках</div><div class="d">Где клиника есть и где её нет — карты + все мед‑агрегаторы, где записываются пациенты.</div></div></li>
+            <li><span class="n">2</span><div><div class="t">Рейтинги vs отраслевой бенчмарк</div><div class="d">Каждая площадка и каждый филиал против нормы 4.5–4.78★ — где вы проседаете.</div></div></li>
+            <li><span class="n">3</span><div><div class="t">Аудит негатива</div><div class="d">Какие отзывы топят запись, что не отвечено, где скрытая утечка пациентов.</div></div></li>
+            <li><span class="n">4</span><div><div class="t">Анализ поисковой выдачи</div><div class="d">Что видит пациент, когда гуглит вашу клинику по названию — и подсказки.</div></div></li>
+            <li><span class="n">5</span><div><div class="t">Расчёт недополученной выручки</div><div class="d">Сколько денег в месяц/год теряется на репутации — по вашим цифрам.</div></div></li>
+            <li><span class="n">6</span><div><div class="t">Сравнение с конкурентами района</div><div class="d">Как вы выглядите рядом с ближайшими клиниками в выдаче и по рейтингам.</div></div></li>
+            <li><span class="n">7</span><div><div class="t">Пошаговый план</div><div class="d">Что подключить, что заполнить, как наладить поток отзывов — по приоритету.</div></div></li>
+            <li><span class="n">8</span><div><div class="t">Шаблоны ответов на отзывы + чек‑лист</div><div class="d">Готовые формулировки на позитив и негатив и регламент реагирования.</div></div></li>
+        </ul>
+    </section>
+
+    <!-- 7 recommendations + templates -->
+    <section id="reco">
+        <h2><span class="num">07</span>Рекомендации (пример)</h2>
+        <h4>Что делаем в первую очередь</h4>
+        <ul>
+            <li>Подключить и заполнить <strong>ПроДокторов, НаПоправку, СберЗдоровье</strong> — там, где записываются пациенты.</li>
+            <li>Выровнять профили <strong>всех филиалов</strong>, чтобы рейтинг не «проседал» на одном адресе.</li>
+            <li>Запустить <strong>системный сбор отзывов</strong> (2–3/мес стабильно), а не всплесками.</li>
+            <li>Отвечать на <strong>100% отзывов</strong> (особенно негатив) в течение 24 часов.</li>
+            <li>Собрать <strong>витрину отзывов на сайте</strong> и отработать единичный негатив в выдаче.</li>
+        </ul>
+        <h4>Шаблоны ответов</h4>
+        <div class="tmpl"><div class="tl">На негатив</div>«[Имя], спасибо, что написали — нам важно разобраться. Уже передали ситуацию заведующей; свяжемся с вами по телефону [дата], чтобы всё решить. Приносим извинения за неудобства».</div>
+        <div class="tmpl"><div class="tl">На позитив</div>«[Имя], спасибо за тёплые слова! Передадим доктору [Фамилия] — ему будет приятно. Будем рады видеть вас и вашу семью снова 🦷».</div>
+    </section>
+
+    <!-- 8 schedule -->
+    <section id="schedule">
+        <h2><span class="num">08</span>Как часто это контролировать</h2>
+        <table>
+            <thead><tr><th>Период</th><th>Действие</th></tr></thead>
+            <tbody>
+                <tr><td><b>Еженедельно</b></td><td>Мониторинг новых отзывов и ответы по SLA 24 часа</td></tr>
+                <tr><td><b>Ежемесячно</b></td><td>Динамика рейтингов, поток отзывов, эффективность</td></tr>
+                <tr><td><b>Ежеквартально</b></td><td>Сравнение с конкурентами, пересчёт индекса</td></tr>
+                <tr><td><b>Ежегодно</b></td><td>Полный аудит репутации</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Хотите такой же разбор для своей клиники?</h2>
+        <p>Проведём <strong>бесплатный аудит репутации</strong> вашей стоматологии и покажем результат на встрече: где вы теряете пациентов и сколько это стоит в деньгах.</p>
+        <a class="btn" href="#">Напишите нам в личные сообщения →</a>
+    </section>
+
+    <div class="disclaimer">
+        <strong>Об образце.</strong> Это обезличенный демонстрационный отчёт. Клиника «N», все рейтинги, объёмы отзывов и суммы потерь —
+        иллюстративные и приведены, чтобы показать структуру и глубину аудита. В реальном аудите все данные собираются по вашей клинике, а
+        расчёты строятся на ваших цифрах (трафик, средний чек, LTV). Отчёт носит маркетинговый характер.
+    </div>
+</div>
+
+<footer>Аудит репутации клиники в сети · демонстрационный образец</footer>
+<div class="accentbar"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>
+</body>
+</html>
