@@ -7,6 +7,8 @@
 ![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-da7757)
 ![Language](https://img.shields.io/badge/output-Russian-blue)
 
+![Пример отчёта — обезличенный аудит стоматологии](docs/images/habr-01-hero.png)
+
 ---
 
 ## Что это
